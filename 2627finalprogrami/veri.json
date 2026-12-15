@@ -5638,7 +5638,26 @@
   "Tunahan Başoğlu",
   "Şeyma Sertçelik"
  ],
- "updates": [],
+ "updates": [
+  {
+   "tarih": "15 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Turkish Language I sınavında (Pazartesi 16:00, 6D1) gözetmen Melih Mert Oskay → Taha Gümüş olarak değiştirildi.",
+   "examId": "exam-23"
+  },
+  {
+   "tarih": "15 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Karar Destek Sistemleri ve Çok Kriterli Karar Verme sınavında (Pazartesi 16:00, 6A1) gözetmen Taha Gümüş → Melih Mert Oskay olarak değiştirildi.",
+   "examId": "exam-22"
+  },
+  {
+   "tarih": "15 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Bölgesel Çalışmalar : Avrasya sınavında (Perşembe 12:00, 6A2) gözetmen Hilal Önge → Tahsin Mert Saygın olarak değiştirildi.",
+   "examId": "exam-73"
+  }
+ ],
  "proctorAvailability": [
   {
    "name": "Seda Emir",
