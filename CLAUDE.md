@@ -27,7 +27,8 @@ Bu dosya, bu depoda çalışan her Claude oturumu tarafından başta otomatik ok
 
 | Klasör | Adres | Ne |
 |---|---|---|
-| `index.html` (kök) | https://iybf-sinav.github.io | Yalnız yönlendirme → `/2627vizeprogrami/`. Üzerine site YAZILMAZ. |
+| `index.html` (kök) | https://iybf-sinav.github.io | Yalnız yönlendirme → `/2627finalprogrami/` (15 Aralık 2026'dan beri). Üzerine site YAZILMAZ. |
+| `2627finalprogrami/` | …/2627finalprogrami/ | **CANLI** 2026-27 Güz final programı (21–28 Aralık). Sınav Takip Uygulaması'nın gerçek modu; kullanıcı açıkça istemedikçe DOKUNMA. Siteden düzenlenebilir, yeni `veri.json` yüklemeden önce sitedeki hâli Excel'e çekilir. E-posta adresleri konmadı (kullanıcı kararı). |
 | `2627vizeprogrami/` | …/2627vizeprogrami/ | **CANLI** 2026-27 Güz vize programı. Herkes kullanıyor; kullanıcı açıkça istemedikçe DOKUNMA. Veri `veri.json`, düzenlemeler buraya yazılır. Görünüşü 3 Kasım'daki kök siteyle aynı; sonradan yalnız Panel'e "Excel olarak indir" eklendi. Şablonu `kod/Yöntem/site_tasarimi.html` (birebir aynı tutulur). |
 | `2627vizeprogrami/v2/` | …/2627vizeprogrami/v2/ | Eski deneme sürümü (Değişiklik 1–8: derslikler, zarf uygulaması, kurallar, panel şifre kapısı vb.). Artık ana geliştirme burada DEĞİL. |
 | `sinavtakipuygulamasi/` | …/sinavtakipuygulamasi/ | **ANA GELİŞTİRME YERİ.** Genel amaçlı "Sınav Takip Uygulaması" (her üniversite/fakülte kullanabilir). Kendisi DEMO'dur. |
