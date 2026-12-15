@@ -643,7 +643,7 @@
      "room": "6A1",
      "capacity": "35",
      "students": "26",
-     "proctor": "Taha Gümüş",
+     "proctor": "Melih Mert Oskay",
      "departments": "YBS 26"
     }
    ]
@@ -672,7 +672,7 @@
      "room": "6D1",
      "capacity": "17",
      "students": "10",
-     "proctor": "Melih Mert Oskay",
+     "proctor": "Taha Gümüş",
      "departments": "ECF 10"
     },
     {
@@ -3849,7 +3849,7 @@
    "examId": "exam-22",
    "room": "6A1",
    "roomStudents": "26",
-   "proctor": "Taha Gümüş",
+   "proctor": "Melih Mert Oskay",
    "note": ""
   },
   {
@@ -3871,7 +3871,7 @@
    "examId": "exam-23",
    "room": "6D1",
    "roomStudents": "10",
-   "proctor": "Melih Mert Oskay",
+   "proctor": "Taha Gümüş",
    "note": ""
   },
   {
