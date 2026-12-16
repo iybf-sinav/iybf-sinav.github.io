@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 88,
+  "assignmentCount": 91,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -405,6 +405,32 @@
      "students": "28",
      "proctor": "Gerekmiyor",
      "departments": "İŞL 16, UTF 12"
+    }
+   ]
+  },
+  {
+   "id": "exam-128",
+   "date": "2026-12-21",
+   "dateLabel": "21.12.2026",
+   "day": "Pazartesi",
+   "start": "13:00",
+   "end": "14:00",
+   "courseCode": "",
+   "course": "Mikrobiyoloji ve Parazitoloji (Sağlık Bilimleri Fakültesi)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "notes": [
+    "Başka fakülte: İYBF'den verilen gözetmen",
+    "60 dakika"
+   ],
+   "rooms": [
+    {
+     "room": "3A1",
+     "capacity": "",
+     "students": "",
+     "proctor": "Tunahan Başoğlu",
+     "departments": "Sağlık Bilimleri Fakültesi"
     }
    ]
   },
@@ -1131,6 +1157,39 @@
      "students": "11",
      "proctor": "Gerekmiyor",
      "departments": "PSIR 11"
+    }
+   ]
+  },
+  {
+   "id": "exam-129",
+   "date": "2026-12-22",
+   "dateLabel": "22.12.2026",
+   "day": "Salı",
+   "start": "13:00",
+   "end": "14:00",
+   "courseCode": "",
+   "course": "Nörolojik Rehabilitasyon (Sağlık Bilimleri Fakültesi)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "notes": [
+    "Başka fakülte: İYBF'den verilen gözetmen",
+    "60 dakika"
+   ],
+   "rooms": [
+    {
+     "room": "3A1",
+     "capacity": "",
+     "students": "",
+     "proctor": "Hilal Önge",
+     "departments": "Sağlık Bilimleri Fakültesi"
+    },
+    {
+     "room": "3D2",
+     "capacity": "",
+     "students": "",
+     "proctor": "Şeyma Sertçelik",
+     "departments": "Sağlık Bilimleri Fakültesi"
     }
    ]
   },
@@ -5570,6 +5629,60 @@
    "roomStudents": "28",
    "proctor": "Şeyma Sertçelik",
    "note": ""
+  },
+  {
+   "id": "exam-128",
+   "date": "2026-12-21",
+   "dateLabel": "21.12.2026",
+   "day": "Pazartesi",
+   "start": "13:00",
+   "end": "14:00",
+   "courseCode": "",
+   "course": "Mikrobiyoloji ve Parazitoloji (Sağlık Bilimleri Fakültesi)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "examId": "exam-128",
+   "room": "3A1",
+   "roomStudents": "",
+   "proctor": "Tunahan Başoğlu",
+   "note": ""
+  },
+  {
+   "id": "exam-129",
+   "date": "2026-12-22",
+   "dateLabel": "22.12.2026",
+   "day": "Salı",
+   "start": "13:00",
+   "end": "14:00",
+   "courseCode": "",
+   "course": "Nörolojik Rehabilitasyon (Sağlık Bilimleri Fakültesi)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "examId": "exam-129",
+   "room": "3A1",
+   "roomStudents": "",
+   "proctor": "Hilal Önge",
+   "note": ""
+  },
+  {
+   "id": "exam-129",
+   "date": "2026-12-22",
+   "dateLabel": "22.12.2026",
+   "day": "Salı",
+   "start": "13:00",
+   "end": "14:00",
+   "courseCode": "",
+   "course": "Nörolojik Rehabilitasyon (Sağlık Bilimleri Fakültesi)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "examId": "exam-129",
+   "room": "3D2",
+   "roomStudents": "",
+   "proctor": "Şeyma Sertçelik",
+   "note": ""
   }
  ],
  "teachers": [
@@ -5830,6 +5943,12 @@
    "code": "3A5",
    "floor": 3,
    "examCapacity": 60,
+   "fullCapacity": null
+  },
+  {
+   "code": "3D2",
+   "floor": 3,
+   "examCapacity": null,
    "fullCapacity": null
   },
   {
