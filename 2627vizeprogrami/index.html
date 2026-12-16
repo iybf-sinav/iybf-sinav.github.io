@@ -1420,7 +1420,15 @@
         '<p>' + count + ' ' + noun + '</p></div></div>';
     }
 
+    // Panel sekmesi yalnız düzenleyici girişi yapana görünür (Umut, 16 Aralık 2026). Giriş doğrulanmadan bağlantısı
+    // açılırsa ana sayfa gösterilir, giriş doğrulanınca Panel açılır. Panel'in kendi şifresi aynen kalır.
+    let panelWanted = false;
+    let activePage = "";
     function activatePage(pageName, updateHash) {
+      panelWanted = pageName === "panel" && !editor;
+      if (panelWanted) pageName = "home";
+      activePage = pageName;
+      $("#tab-panel").hidden = !editor;
       $$(".tab-button").forEach(function (button) {
         button.setAttribute("aria-selected", String(button.dataset.page === pageName));
       });
@@ -3059,6 +3067,9 @@
 
     function setEditor(value) {
       editor = value;
+      $("#tab-panel").hidden = !editor;
+      if (!editor && activePage === "panel") activatePage("home", true);
+      else if (editor && panelWanted) activatePage("panel", false);
       const button = $("#editor-button");
       button.textContent = editor ? "Düzenleyici: " + editor.login : "Düzenleyici girişi";
       button.classList.toggle("is-on", !!editor);
