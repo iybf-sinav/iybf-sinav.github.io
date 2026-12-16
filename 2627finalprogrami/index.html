@@ -2184,12 +2184,19 @@ body.has-fab{padding-bottom:76px}
     }
 
     const PANEL_PAGES = ["features", "data", "rules", "settings", "check", "hours", "table"];   // Panel alt sekmeleri: Veriler | Kurallar | Ayarlar | Kontrol | Gözetmen Saatleri | Veri Tablosu
+    // Panel yalnız düzenleyici görünümünde açıktır (Umut, 16 Aralık 2026). Giriş doğrulanmadan bağlantısı açılırsa
+    // ana sayfa gösterilir, istenen sekme giriş doğrulanınca açılır.
+    let panelWanted = "";
+    let activePage = "";
     function activatePage(pageName, updateHash) {
       // İki uygulama (Değişiklik 2): Sınav Zarfları sekmesi "Sınav Zarfı Takip Uygulaması"nda, diğerleri "Sınav Takip Uygulaması"nda
       if (pageName === "panel" || pageName === "features") pageName = "data";   // şablonda Panel sekmesi Veriler ile açılır
+      panelWanted = "";
+      if (PANEL_PAGES.indexOf(pageName) !== -1 && !editor) { panelWanted = pageName; pageName = "home"; }
+      activePage = pageName;
       const app = pageName === "envelopes" ? "envelope" : "exam";
       document.body.dataset.app = app;
-      $$(".tab-button[data-app]").forEach(function (button) { button.hidden = button.dataset.app !== app; });
+      $$(".tab-button[data-app]").forEach(function (button) { button.hidden = button.dataset.app !== app || (button.dataset.page === "panel" && !editor); });
       renderHeader();
       $$(".tab-button").forEach(function (button) {
         button.setAttribute("aria-selected", String(button.dataset.page === (PANEL_PAGES.indexOf(pageName) !== -1 ? "panel" : pageName)));
@@ -5123,6 +5130,9 @@ body.has-fab{padding-bottom:76px}
       const allowed = DEMO || !!value;   // düzenleme yetkisi
       editor = allowed && viewMode === "editor" ? (DEMO ? DEMO_EDITOR : value) : null;   // tek denetim: yetki && düzenleyici görünümü
       $("#view-picker").hidden = !allowed;
+      if (!editor && PANEL_PAGES.indexOf(activePage) !== -1) activatePage("home", true);   // çıkışta ya da normal görünümde Panel kapanır
+      else if (editor && panelWanted) activatePage(panelWanted, false);
+      $("#tab-panel").hidden = !editor || document.body.dataset.app === "envelope";
       document.querySelectorAll("[data-view-pick]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.viewPick === viewMode)); });
       const button = $("#editor-button");
       button.textContent = ghUser ? "Düzenleyici: " + ghUser.login + " · Çıkış" : "Düzenleyici girişi";
@@ -5359,6 +5369,8 @@ body.has-fab{padding-bottom:76px}
       renderRoomAdmin();
       renderDataAdmin();
       renderSettings();
+      renderCheck();
+      renderHours();
       $$('[data-subpage="table"]').forEach(function (button) { button.hidden = !editor; });
       tableDataChanged();
       if (rulesLoaded) renderRules();
@@ -6176,6 +6188,7 @@ body.has-fab{padding-bottom:76px}
     let checkType = "";
     function renderCheck() {
       if (!DATA || !$("#check-list")) return;
+      if (!editor) { $("#check-list").innerHTML = ""; $("#check-summary").textContent = ""; return; }
       const all = programIssues(DATA);
       const types = [];
       all.forEach(function (item) { if (types.indexOf(item.type) === -1) types.push(item.type); });
@@ -6203,6 +6216,7 @@ body.has-fab{padding-bottom:76px}
     let hoursDay = "";
     function renderHours() {
       if (!DATA || !$("#hours-box")) return;
+      if (!editor) { $("#hours-box").innerHTML = ""; $("#hours-days").innerHTML = ""; return; }
       const days = [];
       DATA.exams.forEach(function (exam) {
         if (exam.date && !days.some(function (item) { return item.date === exam.date; })) days.push({ date: exam.date, day: exam.day, label: String(exam.dateLabel || exam.date).slice(0, 5) });
