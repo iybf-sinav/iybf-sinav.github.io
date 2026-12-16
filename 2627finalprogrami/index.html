@@ -977,6 +977,26 @@
     .png-sheet .week-wrap { overflow: visible; }
     /* ---- Veri Tablosu, Excel yükleme ve yazdırma (3. aşama) ---- */
     #page-table { --accent: #475569; }
+    /* Panel > Gözetmen Saatleri */
+    #page-hours { --accent: #475569; }
+    .hours-days { flex-wrap: wrap; max-width: 100%; }
+    .hours-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+    .hours-legend .hk { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-left: 10px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; font-weight: 700; }
+    .hours-legend .hk:first-child { margin-left: 0; }
+    .hours-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .hours-table { border-collapse: separate; border-spacing: 0; font-size: .8rem; }
+    .hours-table th, .hours-table td { height: 30px; padding: 0; border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; text-align: center; }
+    .hours-table thead th { min-width: 27px; padding: 5px 2px; color: var(--muted); background: #f8fafc; font-size: .74rem; white-space: nowrap; }
+    .hours-table thead th.day { color: var(--navy); font-size: .82rem; }
+    .hours-table .day-end { border-right: 2px solid #94a3b8; }
+    .hours-table th.who { position: sticky; left: 0; z-index: 1; min-width: 172px; padding: 4px 10px; border-right: 2px solid #94a3b8; color: var(--navy); background: #fff; text-align: left; white-space: nowrap; }
+    .hours-table thead th.who { background: #f8fafc; }
+    .hours-table .is-off, .hours-legend .is-off { background: #cbd5e1; }
+    .hours-table .is-busy, .hours-legend .is-busy { color: #b91c1c; background: #fee2e2; }
+    .hours-table td button { display: block; width: 100%; height: 30px; border: 0; padding: 0; color: inherit; background: transparent; font: inherit; font-weight: 800; cursor: pointer; }
+    .hours-table td button:hover, .hours-table td button:focus-visible { color: #fff; background: #b91c1c; }
+    .hours-table tfoot th, .hours-table tfoot td { border-bottom: 0; color: var(--navy); background: #f8fafc; font-weight: 700; }
+    .hours-table.is-single { width: 100%; }
     .dt-files, .dt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
     .dt-files .excel-status { flex: 1 1 100%; }
     .dt-light, .dt-tools button:not(.row-add):not(.edit-save) { padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--navy); background: #fff; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
@@ -1588,6 +1608,7 @@ body.has-fab{padding-bottom:76px}
         <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
         <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
         <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
         <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
       </div>
       <div class="page-heading">
@@ -1606,6 +1627,7 @@ body.has-fab{padding-bottom:76px}
         <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
         <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
         <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
         <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
       </div>
       <div class="page-heading">
@@ -1645,6 +1667,7 @@ body.has-fab{padding-bottom:76px}
         <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
         <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
         <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
         <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
       </div>
       <div class="page-heading">
@@ -1661,6 +1684,7 @@ body.has-fab{padding-bottom:76px}
         <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
         <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
         <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
         <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
       </div>
       <div class="page-heading">
@@ -1673,12 +1697,32 @@ body.has-fab{padding-bottom:76px}
       <div class="rules-filters"><label class="sr-only" for="check-type">Sorun türü</label><select class="filter-select" id="check-type"></select></div>
       <div id="check-list"></div>
     </section>
+    <section class="page" id="page-hours" role="tabpanel" aria-labelledby="tab-panel" hidden>
+      <div class="view-toggle panel-subnav" role="group" aria-label="Panel bölümleri">
+        <button type="button" data-subpage="data" aria-pressed="false">Veriler</button>
+        <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
+        <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
+        <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
+        <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
+      </div>
+      <div class="page-heading">
+        <div>
+          <h2>Gözetmen Saatleri</h2>
+          <p>Her gözetmenin sınav günlerindeki dolu ve boş saatleri. ✕ olan saatte görevi vardır; üzerine gelince sınav görünür, tıklayınca sınav kartı açılır.</p>
+        </div>
+      </div>
+      <div class="view-toggle hours-days" id="hours-days" role="group" aria-label="Gün seçimi"></div>
+      <p class="hours-legend"><span class="hk is-busy">✕</span> Dolu <span class="hk"></span> Boş <span class="hk is-off"></span> İzinli ya da müsait değil</p>
+      <div id="hours-box"></div>
+    </section>
     <section class="page" id="page-table" role="tabpanel" aria-labelledby="tab-panel" hidden>
       <div class="view-toggle panel-subnav" role="group" aria-label="Panel bölümleri">
         <button type="button" data-subpage="data" aria-pressed="false">Veriler</button>
         <button type="button" data-subpage="rules" aria-pressed="false">Kurallar</button>
         <button type="button" data-subpage="settings" aria-pressed="false">Ayarlar</button>
         <button type="button" data-subpage="check" aria-pressed="false">Kontrol</button>
+        <button type="button" data-subpage="hours" aria-pressed="false">Gözetmen Saatleri</button>
         <button type="button" data-subpage="table" aria-pressed="false" hidden>Veri Tablosu</button>
       </div>
       <div class="page-heading">
@@ -2139,7 +2183,7 @@ body.has-fab{padding-bottom:76px}
       });
     }
 
-    const PANEL_PAGES = ["features", "data", "rules", "settings", "check", "table"];   // Panel alt sekmeleri: Veriler | Kurallar | Ayarlar | Kontrol | Veri Tablosu
+    const PANEL_PAGES = ["features", "data", "rules", "settings", "check", "hours", "table"];   // Panel alt sekmeleri: Veriler | Kurallar | Ayarlar | Kontrol | Gözetmen Saatleri | Veri Tablosu
     function activatePage(pageName, updateHash) {
       // İki uygulama (Değişiklik 2): Sınav Zarfları sekmesi "Sınav Zarfı Takip Uygulaması"nda, diğerleri "Sınav Takip Uygulaması"nda
       if (pageName === "panel" || pageName === "features") pageName = "data";   // şablonda Panel sekmesi Veriler ile açılır
@@ -2157,9 +2201,10 @@ body.has-fab{padding-bottom:76px}
       if (pageName === "rules") openRules();
       if (pageName === "settings" && DATA) renderSettings();
       if (pageName === "check" && DATA) renderCheck();
+      if (pageName === "hours" && DATA) renderHours();
       if (pageName === "table" && DATA) renderTable();
       if (updateHash) {
-        const hashes = { home: "ana-sayfa", schedule: "sinav-programi", rooms: "derslikler", teachers: "ogretim-uyeleri", proctors: "gozetmenler", panel: "panel", envelopes: "sinav-zarflari", features: "yeni-ozellikler", data: "veriler", rules: "kurallar", settings: "ayarlar", check: "kontrol", table: "veri-tablosu" };
+        const hashes = { home: "ana-sayfa", schedule: "sinav-programi", rooms: "derslikler", teachers: "ogretim-uyeleri", proctors: "gozetmenler", panel: "panel", envelopes: "sinav-zarflari", features: "yeni-ozellikler", data: "veriler", rules: "kurallar", settings: "ayarlar", check: "kontrol", hours: "gozetmen-saatleri", table: "veri-tablosu" };
         history.replaceState(null, "", "#" + hashes[pageName]);
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -6154,6 +6199,77 @@ body.has-fab{padding-bottom:76px}
         : '<div class="placeholder" data-check-empty><div><strong>Sorun bulunmadı</strong>Program Ayarlar’daki sayılara ve uyarı kurallarına göre tarandı.</div></div>';
     }
 
+    // ---- Panel > Gözetmen Saatleri: gözetmen x saat tablosu (dolu ✕, boş, izinli) ----
+    let hoursDay = "";
+    function renderHours() {
+      if (!DATA || !$("#hours-box")) return;
+      const days = [];
+      DATA.exams.forEach(function (exam) {
+        if (exam.date && !days.some(function (item) { return item.date === exam.date; })) days.push({ date: exam.date, day: exam.day, label: String(exam.dateLabel || exam.date).slice(0, 5) });
+      });
+      days.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      const names = proctorListOf(DATA).sort(function (a, b) { return a.localeCompare(b, "tr"); });
+      if (!days.length || !names.length) {
+        $("#hours-days").innerHTML = "";
+        $("#hours-box").innerHTML = '<div class="placeholder"><div><strong>Henüz gösterilecek bilgi yok</strong>Sınavlar ve gözetmenler eklenince tablo burada oluşur.</div></div>';
+        return;
+      }
+      if (hoursDay && !days.some(function (item) { return item.date === hoursDay; })) hoursDay = "";
+      $("#hours-days").innerHTML = [{ date: "", day: "Tüm günler", label: "" }].concat(days).map(function (item) {
+        return '<button type="button" data-hours-day="' + esc(item.date) + '" aria-pressed="' + (item.date === hoursDay) + '">' + esc((item.day + " " + item.label).trim()) + '</button>';
+      }).join("");
+      let first = 9, last = 18;   // en erken başlangıç ve en geç bitiş saati (veri daha genişse genişler)
+      DATA.exams.forEach(function (exam) {
+        if (!exam.start || !exam.end) return;
+        first = Math.min(first, parseInt(exam.start, 10));
+        last = Math.max(last, parseInt(exam.end, 10) + (exam.end.slice(3) > "00" ? 1 : 0));
+      });
+      const hours = [];
+      for (let hour = first; hour < last; hour += 1) hours.push(hour);
+      const two = function (hour) { return (hour < 10 ? "0" : "") + hour; };
+      const shown = days.filter(function (item) { return !hoursDay || item.date === hoursDay; });
+      const free = {};
+      const rows = names.map(function (name) {
+        const key = nameKey(name);
+        const cells = shown.map(function (day) {
+          const exams = DATA.exams.filter(function (exam) {
+            return exam.date === day.date && (exam.rooms || []).some(function (room) {
+              return proctorNames(room.proctor).some(function (item) { return nameKey(item) === key; });
+            });
+          });
+          return hours.map(function (hour, index) {
+            const slot = { date: day.date, day: day.day, start: two(hour) + ":00", end: two(hour + 1) + ":00" };
+            const edge = index === hours.length - 1 ? " day-end" : "";
+            const when = name + ", " + day.day + " " + day.label + " " + slot.start;
+            const duty = exams.filter(function (exam) { return exam.start < slot.end && slot.start < exam.end; });
+            if (duty.length) {
+              const text = when + ": " + duty.map(function (exam) {
+                const rooms = exam.rooms.filter(function (room) { return proctorNames(room.proctor).some(function (item) { return nameKey(item) === key; }); })
+                  .map(function (room) { return room.room; }).join(", ");
+                return exam.course + " (" + rooms + ", " + exam.start + "–" + exam.end + ")";
+              }).join("; ");
+              return '<td class="is-busy' + edge + '"><button type="button" data-exam-id="' + esc(duty[0].id) + '" title="' + esc(text) + '" aria-label="' + esc(text) + '">✕</button></td>';
+            }
+            if (unavailableFor(DATA, name, slot)) return '<td class="is-off' + edge + '" title="' + esc(when + ": izinli ya da müsait değil") + '"></td>';
+            free[day.date + hour] = (free[day.date + hour] || 0) + 1;
+            return '<td class="' + edge.trim() + '" title="' + esc(when + ": boş") + '"></td>';
+          }).join("");
+        }).join("");
+        return '<tr><th class="who" scope="row">' + esc(name) + '</th>' + cells + '</tr>';
+      }).join("");
+      const each = function (tag, cell) {
+        return shown.map(function (day) {
+          return hours.map(function (hour, index) {
+            return '<' + tag + (index === hours.length - 1 ? ' class="day-end"' : '') + '>' + cell(day, hour) + '</' + tag + '>';
+          }).join("");
+        }).join("");
+      };
+      $("#hours-box").innerHTML = '<div class="hours-wrap"><table class="hours-table' + (shown.length === 1 ? " is-single" : "") + '"><thead><tr><th class="who" rowspan="2">Gözetmen</th>' +
+        shown.map(function (day) { return '<th class="day day-end" colspan="' + hours.length + '">' + esc(day.day + " " + day.label) + '</th>'; }).join("") + '</tr><tr>' +
+        each("th", function (day, hour) { return shown.length === 1 ? two(hour) + ":00" : two(hour); }) + '</tr></thead><tbody>' + rows + '</tbody>' +
+        '<tfoot><tr><th class="who" scope="row">Boş kişi sayısı</th>' + each("td", function (day, hour) { return free[day.date + hour] || 0; }) + '</tr></tfoot></table></div>';
+    }
+
     // ---- İzin listesi (gözetmen ve öğretim elemanı formlarında ortak) ----
     function leaveWhen(item) {
       const date = item.date && dayFromIso(item.date);
@@ -6424,6 +6540,7 @@ body.has-fab{padding-bottom:76px}
       renderRoomAdmin();
       renderSettings();
       renderCheck();
+      renderHours();
       tableDataChanged();
       renderEnvelopes();
       if ($("#envelope-modal").open && envView) renderEnvelopeModal();
@@ -6450,6 +6567,15 @@ body.has-fab{padding-bottom:76px}
       initRecords();
       renderSettings();
       renderCheck();
+      renderHours();
+      $("#hours-days").addEventListener("click", function (event) {
+        const button = event.target.closest("[data-hours-day]");
+        if (button) { hoursDay = button.dataset.hoursDay; renderHours(); }
+      });
+      $("#hours-box").addEventListener("click", function (event) {
+        const item = event.target.closest("[data-exam-id]");
+        if (item) openExam(item.dataset.examId);
+      });
       $("#check-type").addEventListener("change", function (event) { checkType = event.target.value; renderCheck(); });
       $("#check-list").addEventListener("click", function (event) {
         const item = event.target.closest("[data-exam-id]");
@@ -6952,6 +7078,7 @@ body.has-fab{padding-bottom:76px}
       "kurallar": "rules",
       "ayarlar": "settings",
       "kontrol": "check",
+      "gozetmen-saatleri": "hours",
       "veri-tablosu": "table"
     };
     activatePage(pageByHash[initialHash] || "home", false);
