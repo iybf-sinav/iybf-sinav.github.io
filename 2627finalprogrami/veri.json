@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 91,
+  "assignmentCount": 93,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -1518,6 +1518,32 @@
      "students": "22",
      "proctor": "Ozan Atalay",
      "departments": "YBS 22"
+    }
+   ]
+  },
+  {
+   "id": "exam-130",
+   "date": "2026-12-23",
+   "dateLabel": "23.12.2026",
+   "day": "Çarşamba",
+   "start": "11:00",
+   "end": "12:00",
+   "courseCode": "",
+   "course": "Temel İlk Yardım Eğitimi (Üniversite ortak seçmeli ders)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "notes": [
+    "Üniversite ortak seçmeli: İYBF'den verilen gözetmen",
+    "60 dakika"
+   ],
+   "rooms": [
+    {
+     "room": "3A6",
+     "capacity": "",
+     "students": "",
+     "proctor": "Taha Gümüş, Tahsin Mert Saygın",
+     "departments": "Üniversite ortak seçmeli ders"
     }
    ]
   },
@@ -5683,6 +5709,42 @@
    "roomStudents": "",
    "proctor": "Şeyma Sertçelik",
    "note": ""
+  },
+  {
+   "id": "exam-130",
+   "date": "2026-12-23",
+   "dateLabel": "23.12.2026",
+   "day": "Çarşamba",
+   "start": "11:00",
+   "end": "12:00",
+   "courseCode": "",
+   "course": "Temel İlk Yardım Eğitimi (Üniversite ortak seçmeli ders)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "examId": "exam-130",
+   "room": "3A6",
+   "roomStudents": "",
+   "proctor": "Taha Gümüş",
+   "note": ""
+  },
+  {
+   "id": "exam-130",
+   "date": "2026-12-23",
+   "dateLabel": "23.12.2026",
+   "day": "Çarşamba",
+   "start": "11:00",
+   "end": "12:00",
+   "courseCode": "",
+   "course": "Temel İlk Yardım Eğitimi (Üniversite ortak seçmeli ders)",
+   "programs": [],
+   "teacher": "",
+   "totalStudents": "",
+   "examId": "exam-130",
+   "room": "3A6",
+   "roomStudents": "",
+   "proctor": "Tahsin Mert Saygın",
+   "note": ""
   }
  ],
  "teachers": [
@@ -5948,6 +6010,12 @@
    "code": "3A5",
    "floor": 3,
    "examCapacity": 60,
+   "fullCapacity": null
+  },
+  {
+   "code": "3A6",
+   "floor": 3,
+   "examCapacity": 50,
    "fullCapacity": null
   },
   {
