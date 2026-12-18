@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 94,
+  "assignmentCount": 95,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -403,7 +403,7 @@
      "room": "6D5",
      "capacity": "23",
      "students": "28",
-     "proctor": "Gerekmiyor",
+     "proctor": "Şeyma Sertçelik",
      "departments": "İŞL 16, UTF 12"
     }
    ]
@@ -3828,6 +3828,27 @@
    "note": ""
   },
   {
+   "id": "exam-13",
+   "date": "2026-12-21",
+   "dateLabel": "21.12.2026",
+   "day": "Pazartesi",
+   "start": "13:00",
+   "end": "13:50",
+   "courseCode": "2010B4007",
+   "course": "Para ve Bankacılık",
+   "programs": [
+    "UTF-7",
+    "İŞL-7"
+   ],
+   "teacher": "Tuğba KOYUNCU ÇAKMAK",
+   "totalStudents": "28",
+   "examId": "exam-13",
+   "room": "6D5",
+   "roomStudents": "28",
+   "proctor": "Şeyma Sertçelik",
+   "note": ""
+  },
+  {
    "id": "exam-17",
    "date": "2026-12-21",
    "dateLabel": "21.12.2026",
@@ -5834,6 +5855,12 @@
   "Şeyma Sertçelik"
  ],
  "updates": [
+  {
+   "tarih": "18 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Para ve Bankacılık sınavında (Pazartesi 13:00, 6D5) gözetmen Gerekmiyor → Şeyma Sertçelik olarak değiştirildi.",
+   "examId": "exam-13"
+  },
   {
    "tarih": "18 Aralık",
    "tur": "Gözetmen",
