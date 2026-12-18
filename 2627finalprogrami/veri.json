@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 93,
+  "assignmentCount": 94,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -978,7 +978,7 @@
      "room": "6D5",
      "capacity": "23",
      "students": "14",
-     "proctor": "Gerekmiyor",
+     "proctor": "Tunahan Başoğlu",
      "departments": "İŞL 14"
     }
    ]
@@ -4091,6 +4091,26 @@
    "note": ""
   },
   {
+   "id": "exam-33",
+   "date": "2026-12-22",
+   "dateLabel": "22.12.2026",
+   "day": "Salı",
+   "start": "12:00",
+   "end": "12:50",
+   "courseCode": "2010G4019",
+   "course": "Finansal Tablolar Analizi",
+   "programs": [
+    "İŞL-7"
+   ],
+   "teacher": "Tuğba KOYUNCU ÇAKMAK",
+   "totalStudents": "14",
+   "examId": "exam-33",
+   "room": "6D5",
+   "roomStudents": "14",
+   "proctor": "Tunahan Başoğlu",
+   "note": ""
+  },
+  {
    "id": "exam-35",
    "date": "2026-12-22",
    "dateLabel": "22.12.2026",
@@ -5814,6 +5834,12 @@
   "Şeyma Sertçelik"
  ],
  "updates": [
+  {
+   "tarih": "18 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Finansal Tablolar Analizi sınavında (Salı 12:00, 6D5) gözetmen Gerekmiyor → Tunahan Başoğlu olarak değiştirildi.",
+   "examId": "exam-33"
+  },
   {
    "tarih": "16 Aralık",
    "tur": "Sınav",
