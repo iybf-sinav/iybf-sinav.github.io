@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 95,
+  "assignmentCount": 96,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -953,7 +953,7 @@
      "room": "6D1",
      "capacity": "17",
      "students": "10",
-     "proctor": "Gerekmiyor",
+     "proctor": "Ozan Atalay",
      "departments": "PSIR 10"
     }
    ]
@@ -4112,6 +4112,26 @@
    "note": ""
   },
   {
+   "id": "exam-32",
+   "date": "2026-12-22",
+   "dateLabel": "22.12.2026",
+   "day": "Salı",
+   "start": "12:00",
+   "end": "12:50",
+   "courseCode": "2017G2006",
+   "course": "Constitutional Order in Turkey",
+   "programs": [
+    "PSIR-3"
+   ],
+   "teacher": "Mehmet Cihan TOKER",
+   "totalStudents": "10",
+   "examId": "exam-32",
+   "room": "6D1",
+   "roomStudents": "10",
+   "proctor": "Ozan Atalay",
+   "note": ""
+  },
+  {
    "id": "exam-33",
    "date": "2026-12-22",
    "dateLabel": "22.12.2026",
@@ -5855,6 +5875,12 @@
   "Şeyma Sertçelik"
  ],
  "updates": [
+  {
+   "tarih": "22 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Constitutional Order in Turkey sınavında (Salı 12:00, 6D1) gözetmen Gerekmiyor → Ozan Atalay olarak değiştirildi.",
+   "examId": "exam-32"
+  },
   {
    "tarih": "18 Aralık",
    "tur": "Gözetmen",
