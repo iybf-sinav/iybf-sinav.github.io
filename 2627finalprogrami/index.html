@@ -1264,6 +1264,12 @@
     .pick-name { flex: 1 1 auto; min-width: 0; color: var(--navy); font-weight: 700; overflow-wrap: anywhere; }
     .pick-name small { display: block; color: var(--muted); font-weight: 500; font-size: .78rem; }
     .pick-count { flex: none; color: var(--muted); font-size: .82rem; font-weight: 700; }
+    .pick-count b { color: var(--navy); }
+    /* sayı uzadı: isim üst satırda tam görünür, etiketler ve sayı alt satırda */
+    .picker-list li.pick-li > button:first-child { flex-wrap: wrap; row-gap: 4px; }
+    .picker-list li.pick-li > button:first-child .pick-name { flex: 1 0 100%; overflow-wrap: normal; }
+    .picker-list li.pick-li > button:first-child .pick-count { margin-left: auto; }
+    .pick-target { flex: none; padding: 1px 7px; border-radius: 999px; color: #475569; background: #eef2f6; font-size: .72rem; font-weight: 800; }
     .pick-badge { flex: none; padding: 1px 8px; border-radius: 999px; color: #1d6b43; background: #e8f6ee; font-size: .72rem; font-weight: 800; }
     .picker-list.is-off .pick-row { opacity: .55; background: #f6f8fa; cursor: not-allowed; }
     .edit-form input[aria-invalid] { border-color: #d92d20; background: #fff5f4; }
@@ -3811,10 +3817,23 @@ body.has-fab{padding-bottom:76px}
         });
         if (key === oldKey) reasons.push("şu an bu derslikte");
         proctorProblems(DATA, exam, name).forEach(function (problem) { reasons.push(problem.short); });
-        return { name: name, count: counts[name] || 0, reasons: reasons };
+        const rec = (DATA.proctorAvailability || []).find(function (item) { return nameKey(item.name) === key; }) || {};
+        return { name: name, count: counts[name] || 0, reasons: reasons, prior: rec.priorTasks, target: rec.target };
       }).sort(function (a, b) {
         return a.count - b.count || a.name.localeCompare(b.name, "tr");
       });
+    }
+
+    // "7 final · 15 toplam": toplam = önceki sınavlardaki görev (vize, veri.json priorTasks) + bu dönemin görevi.
+    // Hedefi en yüksek hedeften düşük olan kişide küçük etiket (T-2 gibi) görünür (Umut, 23 Aralık 2026)
+    function pickCount(item) {
+      if (typeof item.prior !== "number") return item.count + " görev";
+      return item.count + " final · <b>" + (item.prior + item.count) + "</b> toplam";
+    }
+    function pickTarget(item, top) {
+      if (typeof item.target !== "number" || !top || item.target >= top) return "";
+      const diff = top - item.target;
+      return '<span class="pick-target" title="Toplam görev hedefi ' + item.target + '">' + (diff <= 3 ? "T-" + diff : "hedef " + item.target) + '</span>';
     }
 
     function renderPicker() {
@@ -3824,21 +3843,22 @@ body.has-fab{padding-bottom:76px}
       const free = list.filter(function (item) { return !item.reasons.length; });
       const busy = list.filter(function (item) { return item.reasons.length; });
       const least = free.length ? free[0].count : null;
+      const top = Math.max.apply(null, list.map(function (item) { return typeof item.target === "number" ? item.target : 0; }));
       $("#picker-modal-title").textContent = exam.course || "Yeni sınav";
       $("#picker-modal-content").innerHTML =
         '<p class="picker-slot">' + esc(exam.dateLabel + " " + exam.day + " · " + exam.start + "–" + exam.end + " · Derslik " + (room.room || "belirtilmemiş")) + '</p>' +
         (picker.oldName ? '<p class="editor-small">Yerine seçilecek: <strong>' + esc(picker.oldName) + '</strong></p>' : '<p class="editor-small">Seçilen gözetmen bu dersliğe eklenir.</p>') +
         '<h4 class="picker-heading">Müsait gözetmenler (' + free.length + ') · en az görevliden çoğa</h4>' +
         (free.length ? '<ul class="picker-list">' + free.map(function (item) {
-          return '<li class="pick-li"><button type="button" data-pick="' + esc(item.name) + '"><span class="pick-name">' + esc(item.name) + '</span>' +
+          return '<li class="pick-li"><button type="button" data-pick="' + esc(item.name) + '"><span class="pick-name">' + esc(item.name) + '</span>' + pickTarget(item, top) +
             (item.count === least ? '<span class="pick-badge">önerilen</span>' : '') +
-            '<span class="pick-count">' + item.count + ' görev</span></button>' +
+            '<span class="pick-count">' + pickCount(item) + '</span></button>' +
             '<button type="button" class="pick-mail" data-pick-mail="sor" data-name="' + esc(item.name) + '" title="Görev alıp alamayacağını soran e-posta taslağı açar">✉ Görev sor</button>' +
             '<button type="button" class="pick-mail" data-pick-mail="bildir" data-name="' + esc(item.name) + '" title="Görevlendirildiğini bildiren e-posta taslağı açar">✉ Görev ver</button></li>';
         }).join("") + '</ul>' : '<p class="editor-small">Bu saatte müsait gözetmen yok.</p>') +
         (busy.length ? '<h4 class="picker-heading">Müsait değil (' + busy.length + ')</h4><ul class="picker-list is-off">' + busy.map(function (item) {
           return '<li><span class="pick-row"><span class="pick-name">' + esc(item.name) + '<small>' + esc(item.reasons.join("; ")) + '</small></span>' +
-            '<span class="pick-count">' + item.count + ' görev</span></span></li>';
+            '<span class="pick-count">' + pickCount(item) + '</span></span></li>';
         }).join("") + '</ul>' : '') +
         '<p class="editor-small" id="picker-status" aria-live="polite"></p>' +
         '<p class="editor-small">Seçim forma yazılır; kaydetmek için Düzenle sekmesinde “Kaydet”e basın. “Görev sor” ve “Görev ver” pencereyi kapatmadan okul hesabıyla e-posta taslağı açar; arka arkaya birkaç kişiye yazabilirsiniz.</p>';
