@@ -2196,7 +2196,7 @@
      "room": "6D3",
      "capacity": "23",
      "students": "20",
-     "proctor": "Begüm İnanç",
+     "proctor": "Melih Mert Oskay",
      "departments": "SBUİ 20"
     }
    ]
@@ -4878,7 +4878,7 @@
    "examId": "exam-73",
    "room": "6D3",
    "roomStudents": "20",
-   "proctor": "Begüm İnanç",
+   "proctor": "Melih Mert Oskay",
    "note": ""
   },
   {
@@ -5875,6 +5875,12 @@
   "Şeyma Sertçelik"
  ],
  "updates": [
+  {
+   "tarih": "23 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Bölgesel Çalışmalar : Avrasya sınavında (Perşembe 12:00, 6A2, 6D3) 6D3 gözetmeni Begüm İnanç → Melih Mert Oskay olarak değiştirildi.",
+   "examId": "exam-73"
+  },
   {
    "tarih": "22 Aralık",
    "tur": "Gözetmen",
