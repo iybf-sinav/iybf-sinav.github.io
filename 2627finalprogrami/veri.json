@@ -5,7 +5,7 @@
   "programName": "2026-2027 Güz Dönemi Final",
   "period": "21–28 Aralık 2026",
   "examCount": 127,
-  "assignmentCount": 96,
+  "assignmentCount": 97,
   "teacherCount": 47,
   "proctorCount": 15
  },
@@ -2766,7 +2766,7 @@
      "room": "6A1",
      "capacity": "35",
      "students": "40",
-     "proctor": "Gerekmiyor",
+     "proctor": "Kadriye Giray",
      "departments": "LOJ 25, HAV 5, İŞL 4, SBUİ 3, ETİC 3"
     }
    ]
@@ -5155,6 +5155,30 @@
    "note": ""
   },
   {
+   "id": "exam-94",
+   "date": "2026-12-25",
+   "dateLabel": "25.12.2026",
+   "day": "Cuma",
+   "start": "11:00",
+   "end": "11:50",
+   "courseCode": "20G3004",
+   "course": "Tedarik Zinciri Yönetimi",
+   "programs": [
+    "ETİC-7",
+    "HAV-5",
+    "LOJ-5",
+    "SBUİ-5",
+    "İŞL-5"
+   ],
+   "teacher": "Kerem Şahinboy",
+   "totalStudents": "40",
+   "examId": "exam-94",
+   "room": "6A1",
+   "roomStudents": "40",
+   "proctor": "Kadriye Giray",
+   "note": ""
+  },
+  {
    "id": "exam-97",
    "date": "2026-12-25",
    "dateLabel": "25.12.2026",
@@ -5875,6 +5899,12 @@
   "Şeyma Sertçelik"
  ],
  "updates": [
+  {
+   "tarih": "24 Aralık",
+   "tur": "Gözetmen",
+   "metin": "Tedarik Zinciri Yönetimi sınavında (Cuma 11:00, 6A1) gözetmen Gerekmiyor → Kadriye Giray olarak değiştirildi.",
+   "examId": "exam-94"
+  },
   {
    "tarih": "23 Aralık",
    "tur": "Gözetmen",
